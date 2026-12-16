@@ -7,6 +7,9 @@
   var money = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var num = function (s) { return parseFloat(s.replace(/,/g, '')); };
 
+  // Sample free slots for the WhatsApp example.
+  var CALENDAR = { saturday: ['10:30 am', '2:00 pm'], sunday: [] };
+
   var PO_BOOK = { '8812': { vendor: 'Northlane Supply', approved: 3200 } };
 
   var HELP = [
@@ -18,7 +21,6 @@
   var TASKS = [
     {
       id: 'invoice', label: 'Invoice', sub: 'PDF by email', name: 'invoice-NL-4471.pdf',
-      brief: 'the invoice intake demo',
       doc: 'Vendor: Northlane Supply\nInvoice: NL-4471\nPurchase order: 8812\n\nHosting, October            1,250.00\nLicences, 40 seats          2,080.00\nSupport retainer              500.00\n\nTotal due                   3,830.00',
       run: function (d) {
         var lines = d.match(/^.+\s{2,}[\d,]+\.\d\d$/gm).filter(function (l) { return !/^Total/.test(l); });
@@ -43,8 +45,7 @@
       }
     },
     {
-      id: 'lead', label: 'Lead', sub: 'Website form', name: 'form-submission, 9:42 am',
-      brief: 'the lead qualification demo',
+      id: 'lead', label: 'New lead', sub: 'Website form', name: 'form-submission, 9:42 am',
       doc: 'Name: Maya Okafor\nCompany: Brightpath Dental\n\nWe run four clinics and our front desk spends hours confirming appointments by phone. We would like to start this month, budget around $3k.',
       run: function (d) {
         var checks = [
@@ -73,8 +74,7 @@
       }
     },
     {
-      id: 'ticket', label: 'Ticket', sub: 'Support inbox', name: 'ticket from Sam Doyle',
-      brief: 'the support triage demo',
+      id: 'ticket', label: 'Support email', sub: 'Help inbox', name: 'ticket from Sam Doyle',
       doc: 'Subject: Charged twice for order 10482\n\nHi, my card was charged twice for the same order yesterday. Can you refund one of them today?',
       run: function (d) {
         var text = d.toLowerCase();
@@ -100,35 +100,42 @@
       }
     },
     {
-      id: 'resume', label: 'Resume', sub: 'Upload', name: 'resume-priya-nair.pdf',
-      brief: 'the Job Vista resume demo',
-      doc: 'Priya Nair\npriya.nair@example.com  +91 98000 12345\nSurat, Gujarat\n\nSales Executive, 4 years\nRetail sales, CRM, Excel, team training',
+      id: 'whatsapp', label: 'WhatsApp chat', sub: 'Customer message', name: 'WhatsApp, 8:14 pm',
+      doc: 'Customer: Hi, do you have a cleaning slot this Saturday?\nCustomer: Morning works best. Can I get 20% off too?',
       run: function (d) {
-        var email = d.match(/[\w.]+@[\w.]+/)[0];
-        var phone = d.match(/\+91[\s\d]+\d/)[0];
-        var known = ['Retail sales', 'CRM', 'Excel', 'team training', 'Python'];
-        var skills = known.filter(function (s) { return d.indexOf(s) >= 0; });
-        var years = d.match(/(\d+) years/)[1];
-        var hasNotice = /notice/i.test(d);
+        var day = d.match(/(monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i)[1];
+        var free = CALENDAR[day.toLowerCase()] || [];
+        var morning = /morning/i.test(d);
+        var slot = free.filter(function (s) { return !morning || /am$/.test(s); })[0] || free[0];
+        var discount = (d.match(/(\d+)% off/) || [])[1];
         return {
           steps: [
-            { t: 'Read the file', r: 'Text extracted, ' + d.split('\n').filter(Boolean).length + ' lines.', m: ['Priya Nair'] },
-            { t: 'Pulled the contact details', r: email + ', ' + phone + '.', m: [email, phone] },
-            { t: 'Tagged skills and experience', r: skills.length + ' skills, ' + years + ' years in sales.', m: skills },
-            { t: 'Checked for gaps', r: hasNotice ? 'All required fields found.' : 'Notice period not found anywhere in the file.', m: [], held: ['Sales Executive, 4 years'] }
+            { t: 'Read the message', r: 'Asking for a cleaning slot on ' + day + '.', m: ['cleaning slot this ' + day] },
+            { t: 'Checked your calendar', r: day + ' has ' + free.join(' and ') + ' free.', m: [] },
+            { t: 'Picked a slot', r: (morning ? 'They prefer mornings, so ' : 'First free slot: ') + slot + '.', m: ['Morning works best'] },
+            { t: 'Spotted a discount request', r: 'Discounts need your OK, so the AI won\'t promise ' + discount + '% off.', m: [], held: ['Can I get ' + discount + '% off too?'] },
+            { t: 'Drafted a reply', r: '"Hi! ' + slot + ' on ' + day + ' is free, shall I book it? I\'ve asked the team about the discount."', m: [] }
           ],
-          viz: [['Name', 1], ['Email', email], ['Phone', phone], ['Skills', skills.length], ['Experience', years], ['Notice period', hasNotice]].map(function (x) { return { l: x[0], v: x[1] ? 1 : 0, max: 1, t: x[1] ? '✓ found' : 'missing', warn: !x[1] }; }),
-          q: 'Notice period is missing. Ask Priya?',
-          yes: 'Ask on WhatsApp', no: 'I\'ll fill it in',
-          yesR: 'Question sent on WhatsApp. The profile is saved with one open field.',
-          noR: 'A recruiter gets the field to complete. The profile stays in draft.'
+          viz: [
+            { l: 'Slot question', v: 1, max: 1, t: 'answered' },
+            { l: 'Booking at ' + slot, v: 1, max: 1, t: 'drafted' },
+            { l: discount + '% discount', v: 1, max: 1, t: 'needs you', warn: true }
+          ],
+          q: 'They asked for ' + discount + '% off. Send the booking reply and decide the discount yourself?',
+          yes: 'Send reply', no: 'I\'ll reply myself',
+          yesR: 'Reply sent and ' + slot + ' held in your calendar. The discount question is waiting in your inbox.',
+          noR: 'Nothing was sent. The chat is assigned to you with the draft ready.'
         };
       }
     }
   ];
+  // Lead first: it's the service clients hire for most.
+  TASKS = ['lead', 'whatsapp', 'ticket', 'invoice'].map(function (id) {
+    return TASKS.filter(function (t) { return t.id === id; })[0];
+  });
 
   var $ = function (id) { return document.getElementById(id); };
-  var act = $('run');
+  var act = $('example');
   var tasksEl = $('tasks'), logEl = $('log'), railEl = $('rail'), docEl = $('doc-body'), vizEl = $('viz');
   var statusEl = $('agent-status'), decisionEl = $('decision'), outcomeEl = $('outcome'), skipEl = $('skip');
 
@@ -244,28 +251,50 @@
   }
   setInterval(tick, 340);
 
-  // The choice carries into the contact field until the visitor types there.
-  var input = $('task-input'), touched = false;
-  input.addEventListener('input', function () { touched = true; });
+  // The example they ran ticks the matching box in the requirement form, until they touch the boxes themselves.
+  var form = $('wa-form'), chipsTouched = false;
+  var NEED_FOR_TASK = { lead: 'Lead follow-up', whatsapp: 'WhatsApp replies', ticket: 'Support inbox', invoice: 'Invoices or documents' };
+  form.addEventListener('change', function (e) { if (e.target.name === 'need') chipsTouched = true; });
   function prefill() {
-    if (touched || !lastRun) return;
-    input.value = 'I ran ' + lastRun.brief + ' on your site. We have something similar: ';
+    if (chipsTouched || !lastRun) return;
+    form.querySelectorAll('input[name=need]').forEach(function (box) {
+      box.checked = box.value === NEED_FOR_TASK[lastRun.id];
+    });
   }
 
-  $('task-form').addEventListener('submit', function (e) {
+  // One WhatsApp number for the whole page: the direct link in the contact section holds it.
+  var WA_NUMBER = $('wa-direct').getAttribute('href').split('/').pop();
+
+  function requirementText() {
+    var f = new FormData(form);
+    var needs = f.getAll('need');
+    var lines = ['Hi Rutvik, I found you on rutvikautomates.com.'];
+    if (needs.length) lines.push('I want to automate: ' + needs.join(', ') + '.');
+    [['Name', 'name'], ['Business', 'biz'], ['Tools we use', 'tools'], ['Start', 'when'], ['Details', 'details']].forEach(function (pair) {
+      var v = String(f.get(pair[1]) || '').trim();
+      if (v) lines.push(pair[0] + ': ' + v);
+    });
+    return { text: lines.join('\n'), ok: needs.length > 0 || String(f.get('details') || '').trim().length > 0 };
+  }
+
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var body = input.value.trim() || 'A project I want to automate: ';
-    location.href = 'mailto:hello@rutvikautomates.com?subject=' + encodeURIComponent('A project to automate') + '&body=' + encodeURIComponent(body);
+    var req = requirementText(), err = $('wa-error');
+    err.hidden = req.ok;
+    if (!req.ok) { form.querySelector('input[name=need]').focus(); return; }
+    var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(req.text);
+    var win = window.open(url, '_blank', 'noopener');
+    if (!win) location.href = url;
   });
 
-  // The status bar: stages behind you are done, the one you're in is current.
+  // The bottom bar: sections behind you are done, the one you're in is current.
   var stageSecs = Array.prototype.slice.call(document.querySelectorAll('[data-stage]'));
-  var order = ['Intake', 'Run it', 'Work', 'Record', 'Safeguards', 'Process', 'About', 'Your project'];
+  var order = ['Home', 'Services', 'Example', 'Work', 'Pricing', 'Reviews', 'FAQ', 'About', 'Contact'];
   var links = Array.prototype.slice.call(document.querySelectorAll('#stages a'));
   var currentEl = $('current'), menu = $('menu'), lastStage = null;
 
   function updateBar() {
-    var mid = innerHeight * 0.5, name = 'Intake';
+    var mid = innerHeight * 0.5, name = 'Home';
     stageSecs.forEach(function (s) { if (s.getBoundingClientRect().top <= mid) name = s.dataset.stage; });
     if (name === lastStage) return;
     lastStage = name;
@@ -275,10 +304,19 @@
       a.classList.toggle('done', i < idx);
       if (i === idx) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
     });
-    currentEl.textContent = name;
+    currentEl.textContent = name === 'Home' ? 'Menu' : name;
   }
   addEventListener('scroll', updateBar, { passive: true });
   menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.open = false; });
+
+  // The service examples play once when they come into view.
+  var mocks = document.querySelectorAll('.mock[data-anim]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('play'); io.unobserve(e.target); } });
+    }, { threshold: 0.35 });
+    mocks.forEach(function (m) { io.observe(m); });
+  } else mocks.forEach(function (m) { m.classList.add('play'); });
 
   select(TASKS[0]);
   // Heights are final once the engine has mounted.
