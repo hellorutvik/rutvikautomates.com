@@ -254,16 +254,17 @@
   // The example they ran ticks the matching box in the requirement form, until they touch the boxes themselves.
   var form = $('wa-form'), chipsTouched = false;
   var NEED_FOR_TASK = { lead: 'Lead follow-up', whatsapp: 'WhatsApp replies', ticket: 'Support inbox', invoice: 'Invoices or documents' };
-  form.addEventListener('change', function (e) { if (e.target.name === 'need') chipsTouched = true; });
+  // The Upwork page (/work) has no contact form, so everything below checks for it.
+  if (form) form.addEventListener('change', function (e) { if (e.target.name === 'need') chipsTouched = true; });
   function prefill() {
-    if (chipsTouched || !lastRun) return;
+    if (!form || chipsTouched || !lastRun) return;
     form.querySelectorAll('input[name=need]').forEach(function (box) {
       box.checked = box.value === NEED_FOR_TASK[lastRun.id];
     });
   }
 
   // One WhatsApp number for the whole page: the direct link in the contact section holds it.
-  var WA_NUMBER = $('wa-direct').getAttribute('href').split('/').pop();
+  var direct = $('wa-direct'), WA_NUMBER = direct ? direct.getAttribute('href').split('/').pop() : '';
 
   function requirementText() {
     var f = new FormData(form);
@@ -277,7 +278,7 @@
     return { text: lines.join('\n'), ok: needs.length > 0 || String(f.get('details') || '').trim().length > 0 };
   }
 
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var req = requirementText(), err = $('wa-error');
     err.hidden = req.ok;

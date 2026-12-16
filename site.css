@@ -496,3 +496,5 @@ html:not(.js) .samples__stage { overflow-x: auto; padding-block: 64px 96px; }
 @media (max-width: 700px) {
   .mock__row { row-gap: 2px; padding: 8px 10px; }
 }
+
+.upwork-cta { display: grid; gap: 22px; justify-items: start; padding-bottom: clamp(40px, 6vw, 96px); }
