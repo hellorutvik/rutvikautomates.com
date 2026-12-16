@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rutvik Gohil · AI agents that wait for your OK</title>
+<meta name="description" content="Rutvik Gohil builds AI agents in Python and Claude that handle your team's routine work and stop for a person when something looks wrong.">
+<link rel="canonical" href="https://rutvikautomates.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rutvikautomates.com/">
+<meta property="og:title" content="Rutvik Gohil · AI agents that wait for your OK">
+<meta property="og:description" content="AI agents in Python and Claude that handle your team's routine work and stop for a person when something looks wrong. Run one on the page.">
+<meta property="og:image" content="https://rutvikautomates.com/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rutvik Gohil","url":"https://rutvikautomates.com/","jobTitle":"AI automation developer","email":"mailto:hello@rutvikautomates.com","image":"https://rutvikautomates.com/assets/rutvik.jpg","address":{"@type":"PostalAddress","addressLocality":"Surat","addressRegion":"Gujarat","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/rutvikgohil/","https://www.upwork.com/freelancers/~012d47056cce31e88d","https://github.com/hellorutvik"]}</script>
+<meta name="theme-color" content="#0A0E18">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230A0E18'/><rect x='10' y='7' width='12' height='18' rx='2' fill='%23E2C792'/></svg>">
+<link rel="preload" href="fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<a class="skip" href="#run">Skip to the demo</a>
+
+<main id="top">
+
+  <!-- Intake: the sort -->
+  <section class="intake" data-stage="Intake" data-sc-act="pin" data-sc-span="2.6">
+    <div data-sc-stage class="intake__stage">
+      <img class="field-poster" src="assets/field-desktop.jpg" alt="" aria-hidden="true">
+      <img class="field-poster field-poster--phone" src="assets/field-phone.jpg" alt="" aria-hidden="true">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="intake__scrim" aria-hidden="true"></div>
+
+      <div class="intake__lead" data-sc-cue="0 0.3 0">
+        <h1>AI agents that wait for your OK.</h1>
+        <p class="lede">I'm Rutvik Gohil, an AI automation developer in Surat, India. I build agents in Python and Claude that handle your routine work and stop for a person when something looks wrong.</p>
+        <div class="actions">
+          <a class="btn" href="#project">Send me a project</a>
+          <a class="textlink" href="#run">Run one first</a>
+        </div>
+      </div>
+
+      <p class="beat" data-sc-cue="0.34 0.64">Each sheet here is one resume. Job Vista, my recruitment platform, reads about 2,000 a month.</p>
+      <p class="beat beat--held" data-sc-cue="0.68">This one has a field missing. The agent stops and asks a person.</p>
+    </div>
+  </section>
+
+  <!-- Run it: the peak -->
+  <section id="run" class="run" data-stage="Run it" data-sc-act="pin" data-sc-span="4.4">
+    <div data-sc-stage class="run__stage">
+      <div class="run__intro">
+        <h2>Run one yourself.</h2>
+        <p>Pick a job and scroll. The agent works through it, then waits for you.</p>
+        <div class="tasks" id="tasks" role="group" aria-label="Choose a job for the agent"></div>
+        <p class="note">Sample data. These rules run in your browser and call no AI model. My real builds use Claude for the reading step.</p>
+      </div>
+
+      <div class="doc" id="doc-panel">
+        <div class="doc__head">
+          <span id="doc-name"></span>
+          <span class="status" id="agent-status" role="status"></span>
+        </div>
+        <div class="rail-steps" id="rail" aria-hidden="true"></div>
+        <pre class="doc__body" id="doc-body" tabindex="0"></pre>
+        <div class="viz" id="viz" aria-hidden="true"></div>
+      </div>
+
+      <div class="agent">
+        <ol class="log" id="log"></ol>
+        <button class="textlink skipto" id="skip" type="button">Skip to the decision</button>
+        <div class="decision" id="decision" hidden>
+          <p class="decision__q" id="decision-q"></p>
+          <div class="decision__btns">
+            <button class="btn btn--sand" id="approve" type="button"></button>
+            <button class="btn btn--ghost" id="decline" type="button"></button>
+          </div>
+        </div>
+        <div class="outcome" id="outcome" hidden>
+          <p id="outcome-text"></p>
+          <a class="textlink" href="#project">Send me a project like this</a>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="note">This demo needs JavaScript. In short: the agent reads an invoice, adds up the lines, finds the total 630.00 over the purchase order, and holds it for a person to approve or send back.</p>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- Work: real screens -->
+  <section id="work" class="work" data-stage="Work" data-sc-act="flow">
+    <div class="wrap">
+      <h2 class="big" data-sc-in>Two platforms I run.</h2>
+    </div>
+
+    <article class="plate">
+      <div class="plate__media">
+        <figure class="shot" data-sc-reveal="left" data-sc-reveal-at="0.08 0.42">
+          <img src="assets/jobvista-desktop.jpg" width="2000" height="1250" loading="lazy" alt="Job Vista home page: job search for Surat and Gujarat, with AI apply and WhatsApp apply options.">
+        </figure>
+        <img class="shot-phone" data-sc-parallax="-0.08" src="assets/jobvista-mobile.jpg" width="600" height="1300" loading="lazy" alt="Job Vista on a phone.">
+      </div>
+      <div class="label" data-sc-in data-sc-stagger="70">
+        <h3>Job Vista</h3>
+        <p>A recruitment platform for Surat and Gujarat. OCR and an LLM turn each uploaded resume into a structured profile, with about 95% of fields correct, and flag what they can't find for a recruiter. A matching engine recommends jobs to each candidate, and candidates can also apply on WhatsApp.</p>
+        <dl>
+          <div><dt>Role</dt><dd>Founding Software Developer, since Oct 2024</dd></div>
+          <div><dt>Status</dt><dd><span class="ok">●</span> Live</dd></div>
+          <div><dt>Volume</dt><dd>About 2,000 resumes a month</dd></div>
+          <div><dt>Built with</dt><dd>Python, Flask, OCR, LLM APIs</dd></div>
+        </dl>
+        <a class="textlink" href="https://jobvista.in" target="_blank" rel="noopener">jobvista.in ↗</a>
+      </div>
+    </article>
+
+    <article class="plate plate--flip">
+      <div class="plate__media">
+        <figure class="shot" data-sc-reveal="right" data-sc-reveal-at="0.08 0.42">
+          <img src="assets/mytradnix-desktop.jpg" width="2000" height="1250" loading="lazy" alt="MyTradnix home page with an animated trading terminal, which the page labels a visual simulation.">
+        </figure>
+        <img class="shot-phone" data-sc-parallax="-0.08" src="assets/mytradnix-mobile.jpg" width="600" height="1300" loading="lazy" alt="MyTradnix on a phone.">
+      </div>
+      <div class="label" data-sc-in data-sc-stagger="70">
+        <h3>MyTradnix</h3>
+        <p>An autonomous trading platform. Each strategy starts as written rules and gets tested against years of market data, then runs through broker APIs with monitoring during market hours. I built the core infrastructure first, then added AI-driven decisions.</p>
+        <dl>
+          <div><dt>Role</dt><dd>Founding Software Developer, since Mar 2023</dd></div>
+          <div><dt>Status</dt><dd><span class="wait">●</span> In development, waitlist open</dd></div>
+          <div><dt>Built with</dt><dd>Python, broker APIs, data pipelines</dd></div>
+        </dl>
+        <p class="note">MyTradnix shares development work only and gives no investment advice. The terminal in this screenshot is a visual simulation.</p>
+        <a class="textlink" href="https://mytradnix.com" target="_blank" rel="noopener">mytradnix.com ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- Work: sample builds -->
+  <section class="samples" data-stage="Work" data-sc-act="pan" data-sc-span="3.2">
+    <div data-sc-stage class="samples__stage">
+      <div class="rail" data-sc-pan="0.04">
+        <div class="rail__lead">
+          <h2 class="big">Four sample builds.</h2>
+          <p>These show the shape of a project. The companies and people in them are made up, and no client data went in.</p>
+        </div>
+
+        <article class="sample">
+          <img src="assets/sample-1.jpg" width="1600" height="1200" loading="lazy" alt="Lead review queue: a lead scored 86 with a drafted reply waiting for approval.">
+          <h3>AI lead qualification</h3>
+          <p>The agent reads each form, scores the fit against your criteria and drafts a reply. You approve it with one click, and it logs the lead in your CRM.</p>
+          <dl>
+            <div><dt>Type</dt><dd>Sample build</dd></div>
+            <div><dt>Connects to</dt><dd>HubSpot, Pipedrive, Salesforce, Slack, Teams</dd></div>
+          </dl>
+        </article>
+
+        <article class="sample">
+          <img src="assets/sample-2.jpg" width="1600" height="1200" loading="lazy" alt="Support inbox: tickets tagged by topic and urgency with a drafted answer citing a help document.">
+          <h3>AI support inbox triage</h3>
+          <p>The agent tags each ticket by topic and urgency, then drafts an answer from your help docs and shows the section it used. A support agent checks it and sends it.</p>
+          <dl>
+            <div><dt>Type</dt><dd>Sample build</dd></div>
+            <div><dt>Connects to</dt><dd>Gmail, Zendesk, Gorgias, Help Scout, Shopify</dd></div>
+          </dl>
+        </article>
+
+        <article class="sample">
+          <img src="assets/sample-3.jpg" width="1600" height="1200" loading="lazy" alt="Invoice review: an invoice held because its total runs over the approved purchase order.">
+          <h3>Invoice intake with AI review</h3>
+          <p>The agent reads each PDF with Claude's vision model and checks the amounts against your purchase order. Matches get filed. Anything off waits for you, with one sentence on why.</p>
+          <dl>
+            <div><dt>Type</dt><dd>Sample build</dd></div>
+            <div><dt>Connects to</dt><dd>Email, sheets, accounting tools</dd></div>
+          </dl>
+        </article>
+
+        <article class="sample">
+          <img src="assets/sample-4.jpg" width="1600" height="1200" loading="lazy" alt="Chat with company data: a question answered with a chart and the read-only SQL that Claude ran.">
+          <h3>Ask your business data</h3>
+          <p>Your team asks questions in plain English. Claude answers with a chart and shows the SQL it ran, through a custom MCP server with read-only access.</p>
+          <dl>
+            <div><dt>Type</dt><dd>Sample build, open-source server</dd></div>
+            <div><dt>Code</dt><dd><a class="textlink" href="https://github.com/hellorutvik/pg-readonly-mcp" target="_blank" rel="noopener">pg-readonly-mcp ↗</a></dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Record -->
+  <section id="record" class="record" data-stage="Record" data-sc-act="flow">
+    <div class="wrap record__grid">
+      <div class="record__left" data-sc-in data-sc-stagger="80">
+        <h2 class="big">Ten Upwork contracts, 2020.</h2>
+        <blockquote>
+          <p>"A true professional! Very talented and creative developer with strong development skills. Delivered as per the requirements and also accepted last-minute changes for further requirements. Had excellent communication."</p>
+          <footer>Client review, Android app automation, 5.0 on Upwork</footer>
+        </blockquote>
+        <p>Seven clients left a rating: six gave 5.0 and one gave 4.8. Three left none.</p>
+        <a class="textlink" href="https://www.upwork.com/freelancers/~012d47056cce31e88d" target="_blank" rel="noopener">See the profile on Upwork ↗</a>
+      </div>
+
+      <table class="ledger" data-sc-in>
+        <caption>The ten contracts, newest first</caption>
+        <thead><tr><th scope="col">Job</th><th scope="col">Date</th><th scope="col">Rating</th></tr></thead>
+        <tbody>
+          <tr><td>Fixed two web API scrapers after a backend change</td><td>Oct 2020</td><td>None</td></tr>
+          <tr><td>Delivery tracking across four logistics APIs and an Amazon scrape</td><td>Aug to Oct 2020</td><td>5.0</td></tr>
+          <tr><td>Downloaded and reassembled thousands of OpenSeadragon images</td><td>Aug to Oct 2020</td><td>None</td></tr>
+          <tr><td>Android app automation</td><td>Aug to Sep 2020</td><td>5.0</td></tr>
+          <tr><td>URL status checker for Amazon product links</td><td>Aug 2020</td><td>4.8</td></tr>
+          <tr><td>Scraping and recording streaming video</td><td>Aug 2020</td><td>5.0</td></tr>
+          <tr><td>Custom automation script, 18 hours</td><td>Jul to Aug 2020</td><td>5.0</td></tr>
+          <tr><td>Browser automation for e-commerce purchasing</td><td>Jul to Aug 2020</td><td>5.0</td></tr>
+          <tr><td>Python scraper with a database and an API</td><td>Jul 2020</td><td>None</td></tr>
+          <tr><td>XPath image crawler</td><td>Jul 2020</td><td>5.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="wrap">
+      <h3 class="quotes__title" data-sc-in>More from clients, word for word.</h3>
+      <div class="quotes" data-sc-in data-sc-stagger="90">
+        <figure>
+          <blockquote><p>"Developer understand the project very well before implementing any steps, Self suggested for more accurate task. Availabality is excellent."</p></blockquote>
+          <figcaption><b>4.8</b> URL status checker for Amazon product links</figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>"very cooperative and ready for login programming."</p></blockquote>
+          <figcaption><b>5.0</b> Delivery tracking across four logistics APIs</figcaption>
+        </figure>
+        <figure>
+          <blockquote><p>"Great work!"</p></blockquote>
+          <figcaption><b>5.0</b> Scraping and recording streaming video</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safeguards -->
+  <section id="safeguards" class="guard" data-stage="Safeguards" data-sc-act="flow">
+    <div class="wrap guard__grid">
+      <div class="guard__left" data-sc-in data-sc-stagger="70">
+        <h2 class="big">What the agent can't touch.</h2>
+        <ul class="plain">
+          <li>Claude gets a read-only database role, limited to views you approve.</li>
+          <li>Every query goes to an audit log, including the rejected ones.</li>
+          <li>I sign a DPA (AVV) when you need one, and keep EU data in an EU region.</li>
+          <li>No client data stays on my machines after handover, and the model provider doesn't train on it.</li>
+        </ul>
+      </div>
+      <figure class="code" data-sc-reveal="up" data-sc-reveal-at="0.1 0.46">
+        <figcaption>pg_readonly_mcp.py, from my open-source MCP server</figcaption>
+<pre tabindex="0"><code>def check_sql(sql):
+    if not sql or not sql.strip():
+        raise Rejected("empty query")
+    word = first_word(sql)
+    if word not in ALLOWED_FIRST_WORDS:
+        raise Rejected(
+            f"only read queries are allowed "
+            f"(got {word.upper() or 'nothing'})"
+        )</code></pre>
+        <a class="textlink" href="https://github.com/hellorutvik/pg-readonly-mcp" target="_blank" rel="noopener">Read the code and tests on GitHub ↗</a>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="process" data-stage="Process" data-sc-act="flow">
+    <div class="wrap">
+      <h2 class="big" data-sc-in>How a project runs.</h2>
+      <ol class="flowline" data-sc-in data-sc-stagger="90">
+        <li><strong>A short call</strong><span>You tell me what eats your team's hours.</span></li>
+        <li><strong>A written plan</strong><span>The deliverable and a fixed price, before any work starts.</span></li>
+        <li><strong>An early demo</strong><span>You see it working on your real case and tell me what's off.</span></li>
+        <li><strong>Handover</strong><span>Documented Python your team can run without me.</span></li>
+      </ol>
+      <p class="hours" data-sc-in><span class="ok">●</span> Online 8 am to noon US Central on weekdays, with replies inside two hours in that window.</p>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about" data-stage="About" data-sc-act="flow">
+    <div class="wrap about__grid">
+      <div class="portrait-wrap" data-sc-in>
+        <figure class="portrait">
+          <img src="assets/rutvik.jpg" width="898" height="1008" loading="lazy" alt="Rutvik Gohil, standing outdoors in front of snowy pine trees.">
+        </figure>
+      </div>
+      <div data-sc-in data-sc-stagger="70">
+        <h2 class="big">Who you'd work with.</h2>
+        <p class="about__text">You'd work with me directly. I've written automation in Python since 2019, first scrapers and scripts, then production platforms, and now agents that connect Claude to the tools a business already pays for.</p>
+        <dl class="facts">
+          <div><dt>Stack</dt><dd>Python, Claude API, Claude Code, MCP, REST APIs and webhooks, Flask, Selenium, Scrapy, Appium, SQL</dd></div>
+          <div><dt>Languages</dt><dd>English, Hindi, Gujarati</dd></div>
+          <div><dt>Based in</dt><dd>Surat, Gujarat, India</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Each bar spans its real dates on a 2017 to 2027 scale (--s and --e as fractions). -->
+    <div class="wrap">
+      <h3 class="quotes__title" data-sc-in>Timeline</h3>
+      <ol class="timeline" data-sc-in data-sc-stagger="70">
+        <li style="--s:.775;--e:.99" class="now">
+          <img class="tl__thumb" src="assets/thumb-jobvista.jpg" width="192" height="120" alt="">
+          <div class="tl__text"><span>Oct 2024 to now</span><strong>Founding Software Developer, Job Vista</strong><a class="textlink" href="https://jobvista.in" target="_blank" rel="noopener">jobvista.in ↗</a></div>
+          <i class="tl__bar" aria-hidden="true"><i></i></i>
+        </li>
+        <li style="--s:.617;--e:.99" class="now">
+          <img class="tl__thumb" src="assets/thumb-mytradnix.jpg" width="192" height="120" alt="">
+          <div class="tl__text"><span>Mar 2023 to now</span><strong>Founding Software Developer, MyTradnix</strong><a class="textlink" href="https://mytradnix.com" target="_blank" rel="noopener">mytradnix.com ↗</a></div>
+          <i class="tl__bar" aria-hidden="true"><i></i></i>
+        </li>
+        <li style="--s:.483;--e:.99" class="now">
+          <span class="tl__thumb tl__thumb--mark" aria-hidden="true">◆</span>
+          <div class="tl__text"><span>Nov 2021 to now</span><strong>Freelance AI automation developer</strong></div>
+          <i class="tl__bar" aria-hidden="true"><i></i></i>
+        </li>
+        <li style="--s:.358;--e:.483">
+          <span class="tl__thumb tl__thumb--mark" aria-hidden="true">▪</span>
+          <div class="tl__text"><span>Aug 2020 to Nov 2021</span><strong>Python Developer, Color Papers India, Mumbai</strong></div>
+          <i class="tl__bar" aria-hidden="true"><i></i></i>
+        </li>
+        <li style="--s:.2;--e:.483">
+          <span class="tl__thumb tl__thumb--mark" aria-hidden="true">▪</span>
+          <div class="tl__text"><span>Jan 2019 to Nov 2021</span><strong>Freelance software engineer, including ten Upwork contracts</strong></div>
+          <i class="tl__bar" aria-hidden="true"><i></i></i>
+        </li>
+        <li style="--s:.05;--e:.45" class="edu">
+          <span class="tl__thumb tl__thumb--mark" aria-hidden="true">●</span>
+          <div class="tl__text"><span>2017 to 2021</span><strong>B.E. Information Technology, L.D. College of Engineering, Ahmedabad</strong></div>
+          <i class="tl__bar" aria-hidden="true"><i></i></i>
+        </li>
+      </ol>
+      <div class="tl__axis" aria-hidden="true"><span>2017</span><span>2019</span><span>2021</span><span>2023</span><span>2025</span><span>2027</span></div>
+    </div>
+  </section>
+
+  <!-- Your project -->
+  <section id="project" class="task" data-stage="Your project" data-sc-act="flow">
+    <div class="wrap task__inner">
+      <form id="task-form" action="mailto:hello@rutvikautomates.com" method="post" enctype="text/plain">
+        <h2 class="big"><label for="task-input">What costs your team the most hours each week?</label></h2>
+        <textarea id="task-input" name="task" rows="4" placeholder="Every Monday someone copies orders from email into a sheet..."></textarea>
+        <div class="task__row">
+          <button class="btn" type="submit">Send me a project</button>
+          <p class="note">This opens your email app, addressed to me. I reply with a plan to automate it.</p>
+        </div>
+      </form>
+      <footer class="foot">
+        <a href="mailto:hello@rutvikautomates.com">hello@rutvikautomates.com</a>
+        <a href="https://www.linkedin.com/in/rutvikgohil/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.upwork.com/freelancers/~012d47056cce31e88d" target="_blank" rel="noopener">Upwork ↗</a>
+        <a href="https://github.com/hellorutvik" target="_blank" rel="noopener">GitHub ↗</a>
+        <span class="foot__credit">Developed by RG</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<!-- The nav is the job's status bar -->
+<nav class="bar" aria-label="Page stages">
+  <a class="bar__name" href="#top">Rutvik Gohil</a>
+  <ul class="bar__stages" id="stages">
+    <li><a href="#top" data-go="Intake">Intake</a></li>
+    <li><a href="#run" data-go="Run it">Run it</a></li>
+    <li><a href="#work" data-go="Work">Work</a></li>
+    <li><a href="#record" data-go="Record">Record</a></li>
+    <li><a href="#safeguards" data-go="Safeguards">Safeguards</a></li>
+    <li><a href="#process" data-go="Process">Process</a></li>
+    <li><a href="#about" data-go="About">About</a></li>
+    <li><a href="#project" data-go="Your project">Your project</a></li>
+  </ul>
+  <details class="bar__menu" id="menu">
+    <summary><span class="ok">●</span> <span id="current">Intake</span></summary>
+    <ul>
+      <li><a href="#top">Intake</a></li>
+      <li><a href="#run">Run it</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#record">Record</a></li>
+      <li><a href="#safeguards">Safeguards</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#project">Your project</a></li>
+    </ul>
+  </details>
+  <a class="btn btn--bar" href="#project">Send me a project</a>
+</nav>
+
+<script src="scrollcraft.js"></script>
+<script src="field.js"></script>
+<script src="run.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+</body>
+</html>

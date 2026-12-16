@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rutvikautomates.com/sitemap.xml
