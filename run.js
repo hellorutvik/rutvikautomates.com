@@ -13,6 +13,7 @@
   var act = document.querySelector('.agents');
   var scenes = act ? Array.prototype.slice.call(act.querySelectorAll('.scene')) : [];
   var buttons = act ? Array.prototype.slice.call(act.querySelectorAll('#agent-list button')) : [];
+  var flows = act ? Array.prototype.slice.call(act.querySelectorAll('.flow')) : [];
   var current = -1, loopTimer = null;
 
   function progress() {
@@ -59,6 +60,7 @@
     current = i;
     var scene = scenes[i];
     scenes.forEach(function (s, k) { if (k !== i) s.classList.remove('on'); });
+    flows.forEach(function (fl, k) { fl.classList.toggle('on', k === i); });
     play(scene);
     $('win-title').textContent = scene.dataset.title;
     $('agent-tools').textContent = scene.dataset.tools;

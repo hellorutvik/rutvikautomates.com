@@ -21,6 +21,7 @@
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 3.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.2v5.6l4.8-2.8z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-6"/></symbol><symbol id="i-form" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol><symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></symbol><symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></symbol><symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></symbol><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol><symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r=".9"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l2-8h12l2 8v6H4z"/><path d="M4 13h4.5l1 2.5h5l1-2.5H20"/></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol></svg>
 
 <a class="skip" href="#services">Skip to services</a>
 
@@ -61,12 +62,12 @@
         <h2>AI agents that do the work for you.</h2>
         <p class="agents__hint">Scroll to watch each one. These are examples of what I set up.</p>
         <ol class="agents__list" id="agent-list">
-          <li><button type="button" data-i="0"><b>Lead outreach</b><span>Emails new leads for you</span></button></li>
-          <li><button type="button" data-i="1"><b>Customer replies</b><span>Answers messages in seconds</span></button></li>
-          <li><button type="button" data-i="2"><b>Video maker</b><span>Makes short videos and posts them</span></button></li>
-          <li><button type="button" data-i="3"><b>Social media manager</b><span>Tracks traffic, DMs and comments</span></button></li>
+          <li><button type="button" data-i="0"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><b>Lead outreach</b><span class="sr">Emails new leads for you</span></button></li>
+          <li><button type="button" data-i="1"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><b>Customer replies</b><span class="sr">Answers messages in seconds</span></button></li>
+          <li><button type="button" data-i="2"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg><b>Video maker</b><span class="sr">Makes short videos and posts them</span></button></li>
+          <li><button type="button" data-i="3"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><b>Social media manager</b><span class="sr">Tracks traffic, DMs and comments</span></button></li>
         </ol>
-        <p class="agents__also">I also automate support inboxes, invoices, CRM updates and reports.</p>
+        <ul class="agents__also" aria-label="Also automated"><li><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>Support inbox</li><li><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>Invoices</li><li><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg>CRM updates</li><li><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>Reports</li></ul>
       </div>
 
       <div class="agents__screen">
@@ -75,6 +76,7 @@
             <span class="win__title" id="win-title">Lead outreach agent</span>
             <span class="win__state"><i></i>Running · example</span>
           </div>
+          <div class="flows"><div class="flow on" data-i="0" aria-hidden="true"><div class="flow__side"><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-form"/></svg><small>Web form</small></span><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><small>Lead list</small></span></div><i class="flow__wire"><i></i><i></i><i></i></i><span class="flow__core"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg><small>AI agent</small></span><i class="flow__wire"><i></i><i></i><i></i></i><div class="flow__side"><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><small>Email</small></span><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-db"/></svg><small>CRM</small></span></div></div><div class="flow" data-i="1" aria-hidden="true"><div class="flow__side"><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><small>WhatsApp</small></span><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg><small>Instagram</small></span></div><i class="flow__wire"><i></i><i></i><i></i></i><span class="flow__core"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg><small>AI agent</small></span><i class="flow__wire"><i></i><i></i><i></i></i><div class="flow__side"><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><small>Reply</small></span><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><small>Calendar</small></span></div></div><div class="flow" data-i="2" aria-hidden="true"><div class="flow__side"><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg><small>Your idea</small></span></div><i class="flow__wire"><i></i><i></i><i></i></i><span class="flow__core"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg><small>AI agent</small></span><i class="flow__wire"><i></i><i></i><i></i></i><div class="flow__side"><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg><small>Reels</small></span><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg><small>Shorts</small></span></div></div><div class="flow" data-i="3" aria-hidden="true"><div class="flow__side"><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg><small>Posts</small></span><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><small>DMs</small></span></div><i class="flow__wire"><i></i><i></i><i></i></i><span class="flow__core"><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg><small>AI agent</small></span><i class="flow__wire"><i></i><i></i><i></i></i><div class="flow__side"><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><small>Report</small></span><span class="flow__node"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg><small>You</small></span></div></div></div>
           <div class="win__body">
 
             <div class="scene sc-lead on" data-title="Lead outreach agent" data-label="Example: an AI agent emailing new leads" data-tools="Gmail · Outlook · HubSpot · Pipedrive · Google Sheets">
@@ -91,6 +93,7 @@
                 <p class="type" style="--d:3.2s">Want booking reminders that send themselves?</p>
                 <p class="type" style="--d:4.1s">Free for 15 minutes this week?</p>
                 <span class="stamp" style="--d:5.2s">Sent ✓</span>
+                <span class="cursor" style="--d:4.2s" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z" fill="#E8EFFD" stroke="#0A0E18" stroke-width="1.2" stroke-linejoin="round"/></svg><b>AI</b></span>
               </div>
               <div class="stats">
                 <div><b data-count="24" style="--d:5.4s">24</b><span>Emailed</span></div>
@@ -134,6 +137,7 @@
                 <div class="render" style="--d:4.1s"><i></i></div>
               </div>
               <ul class="posts">
+                <span class="cursor" style="--d:4.8s" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z" fill="#E8EFFD" stroke="#0A0E18" stroke-width="1.2" stroke-linejoin="round"/></svg><b>AI</b></span>
                 <li style="--d:5.8s"><b>Instagram Reels</b><em>Posted</em></li>
                 <li style="--d:6.2s"><b>YouTube Shorts</b><em>Posted</em></li>
                 <li style="--d:6.6s"><b>LinkedIn</b><em class="later">Scheduled 6 pm</em></li>
@@ -142,13 +146,16 @@
 
             <div class="scene sc-social" data-title="Social media manager" data-label="Example: an AI agent tracking social media traffic and replying to DMs and comments" data-tools="Instagram · Facebook · LinkedIn · X · Google Analytics">
               <div class="kpis">
-                <div><b data-count="18.4" data-suffix="k" style="--d:.3s">18.4k</b><span>Reach this week</span></div>
+                <div class="kpi--spark"><b data-count="18.4" data-suffix="k" style="--d:.3s">18.4k</b><span>Reach this week</span><svg class="chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path class="chart__line" d="M0,78 L30,70 L60,74 L90,58 L120,62 L150,46 L180,50 L210,32 L240,36 L270,16 L300,20"/></svg></div>
                 <div><b data-count="312" data-prefix="+" style="--d:.5s">+312</b><span>New followers</span></div>
                 <div><b data-count="46" style="--d:.7s">46</b><span>Replies sent</span></div>
               </div>
-              <svg class="chart" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
-                <path class="chart__line" d="M0,78 L30,70 L60,74 L90,58 L120,62 L150,46 L180,50 L210,32 L240,36 L270,16 L300,20"/>
-              </svg>
+              <div class="post">
+                <div class="post__img" style="--d:.9s"><i class="sun"></i><i class="hill h1"></i><i class="hill h2"></i></div>
+                <p class="post__cap" style="--d:1.2s"><b>@brightpath.dental</b> Your smile, booked in 30 seconds.</p>
+                <p class="post__meta" style="--d:1.4s"><svg class="ico ico--heart" aria-hidden="true"><use href="#i-heart"/></svg><b data-count="248">248</b><span>likes</span><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><b data-count="37">37</b><span>comments</span></p>
+                <span class="hrt" style="--d:1.8s;--x:18%"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="hrt" style="--d:2.4s;--x:62%"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="hrt" style="--d:3s;--x:38%"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="hrt" style="--d:3.7s;--x:78%"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span><span class="hrt" style="--d:4.4s;--x:28%"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span>
+              </div>
               <ul class="feed">
                 <li style="--d:2.6s"><b>Comment</b><span>"Do you ship to Pune?"</span><em>AI replied</em></li>
                 <li style="--d:3.4s"><b>DM</b><span>"Is the blue one in stock?"</span><em>AI replied</em></li>
